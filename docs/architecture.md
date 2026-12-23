@@ -44,4 +44,4 @@ This keeps false negatives low on messy real-world data while never asserting co
 
 ## Reference data
 
-`wilaya.ts` carries the 69 provinces (codes 49–58 from the 2019 reform, 59–69 from loi 26-06 / 2026). Update it here when the découpage changes.
+`wilaya.ts` carries the 69 provinces by the codes of décret 84-79 (01 to 48), completed by the décrets présidentiels 21-117 (49 to 58) and 26-206 (59 to 69). Loi 26-06, which created the last eleven, gives no code: take a new one from the decree, not from the law.
