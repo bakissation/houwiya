@@ -9,7 +9,7 @@ Every `parse*` returns an object extending:
 ```typescript
 interface ParseResultBase {
   input: string;       // original, untouched
-  normalized: string;  // whitespace/separators removed, upper-cased where relevant
+  normalized: string;  // the form to store and compare; for an RC or a CCP compare the parts
   valid: boolean;      // structure + checksum (where one exists)
   error?: string;      // set when valid is false
 }

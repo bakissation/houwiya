@@ -33,7 +33,7 @@ parseRib('999 00042 1000200030 78').account; // '1000200030'; mod-97 verified
 isValidIban('DZ95 9990 0042 1000 2000 3078'); // true; ISO mod-97
 ```
 
-Lenient by design: even when `valid` is `false`, any parts that could be extracted are still returned.
+Lenient by design: even when `valid` is `false`, any parts that could be extracted are still returned. `normalized` is the form to store and compare, except for an RC or a CCP: one number has several forms there, so compare the parts.
 
 ## Supported identifiers
 

@@ -36,6 +36,20 @@ r.agency; // '00042', still extracted
 r.error;  // 'Invalid RIB key (mod-97)'
 ```
 
+### As people write them
+
+Spaces, dots, slashes and hyphens between the digits are dropped:
+
+```typescript
+parseNif('1000-2000-3000-407').normalized; // '100020003000407'
+```
+
+Store and compare `normalized`, except for an RC or a CCP, where one number has several forms: compare their parts.
+
+```typescript
+parseCcp('9000000001 21').account === parseCcp('007 99999 9000000001 61').account; // true
+```
+
 ## Checksums
 
 RIB, CCP and IBAN are checksum-verified; `valid` reflects the checksum. The others validate structure only: the NIN, NIF and NIS hold a key, but no public text says how to compute it.
