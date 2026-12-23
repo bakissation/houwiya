@@ -1,17 +1,11 @@
 import type { ParseResultBase } from './types.js';
 import { requireString } from './errors.js';
-import { toAsciiDigits } from './normalize.js';
+import { toCompactText } from './normalize.js';
+import { mod97 } from './checksums.js';
 
-/** ISO 13616 mod-97: move first 4 chars to the end, map letters A=10…Z=35, take mod 97. Valid IBAN ⇒ 1. */
-function ibanMod97(iban: string): number {
-  const rearranged = iban.slice(4) + iban.slice(0, 4);
-  let remainder = 0;
-  for (let i = 0; i < rearranged.length; i++) {
-    const c = rearranged.charCodeAt(i);
-    const value = c >= 65 ? c - 55 : c - 48; // 'A'(65)→10 … 'Z'(90)→35 ; '0'(48)→0
-    remainder = (remainder * (value > 9 ? 100 : 10) + value) % 97;
-  }
-  return remainder;
+/** ISO 13616 check digits, from 02 to 98, of "DZ" (D counts as 13, Z as 35) and a RIB. */
+function computeCheckDigits(rib: string): string {
+  return String(98 - mod97(`${rib}133500`)).padStart(2, '0');
 }
 
 export interface IbanParsed extends ParseResultBase {
@@ -26,25 +20,23 @@ export interface IbanParsed extends ParseResultBase {
 /**
  * Parse an Algerian IBAN: `DZ` + 2 ISO check digits + the 20-digit RIB (BBAN),
  * 24 characters total, validated by ISO 13616 mod-97. Note Algeria is not in
- * the official SWIFT IBAN registry, so support is best-effort.
+ * the official SWIFT IBAN registry, so support is best-effort. The key of the
+ * RIB inside is not checked: pass `rib` to parseRib for that.
  */
 export function parseIban(input: string): IbanParsed {
   requireString(input, 'IBAN');
-  const normalized = toAsciiDigits(input).replace(/\s/g, '').toUpperCase();
+  const normalized = toCompactText(input).toUpperCase();
   const base: IbanParsed = { input, normalized, valid: false };
 
   if (!/^DZ\d{22}$/.test(normalized)) {
     return { ...base, error: 'Algerian IBAN must be "DZ" + 22 digits (24 chars total)' };
   }
 
-  const parsed: IbanParsed = {
-    ...base,
-    country: 'DZ',
-    checkDigits: normalized.slice(2, 4),
-    rib: normalized.slice(4),
-  };
+  const checkDigits = normalized.slice(2, 4);
+  const rib = normalized.slice(4);
+  const parsed: IbanParsed = { ...base, country: 'DZ', checkDigits, rib };
 
-  if (ibanMod97(normalized) !== 1) {
+  if (checkDigits !== computeCheckDigits(rib)) {
     return { ...parsed, error: 'Invalid IBAN checksum (mod-97)' };
   }
   return { ...parsed, valid: true };

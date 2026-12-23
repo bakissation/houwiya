@@ -20,7 +20,7 @@ You'll get an acknowledgement and can track the fix in the private advisory.
 
 `houwiya` validates **identity, fiscal, and banking identifiers** that downstream code uses for onboarding, KYC, invoicing, and payments. The library has no network, filesystem, or credential surface, so the security-relevant risks are about **correctness**:
 
-- A **checksum bug** (Luhn / mod-97) that accepts an invalid NIN / RIB / CCP / IBAN, or rejects a valid one.
+- A **checksum bug** (mod-97, or the key of a CCP) that accepts an invalid RIB / CCP / IBAN, or rejects a valid one.
 - A **parsing bug** that mis-extracts a part (e.g. the wrong wilaya from an RC/NIS) or mis-classifies an RC entity type.
 
 If you can produce an input that yields a wrong validity result or a wrong extracted field, that's in scope.
