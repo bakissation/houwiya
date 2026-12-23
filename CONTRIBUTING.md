@@ -44,6 +44,7 @@ npm test
 - **Two scripts matter:** accept Latin **and** Arabic input (letters `أ/ب`, Arabic-Indic digits) — normalize before validating.
 - **Type safety:** strict TypeScript, explicit return types, no `any`.
 - **Tests:** cover valid, invalid-but-extractable, checksum tampering, and Arabic input. Use **synthetic** values — never commit real PII.
+- **Shared vectors:** `test/vectors/*.json` is a copy from [houwiya-rs](https://github.com/bakissation/houwiya-rs), the Rust twin, at the commit in `test/vectors/COMMIT`. A new rule gets its cases there, so that both answer the same.
 - **One identifier per file**; public API re-exported from `src/index.ts`.
 
 ## Commits & versioning
