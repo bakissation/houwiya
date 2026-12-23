@@ -29,15 +29,15 @@ Each identifier exposes `parseX(input): XParsed` and `isValidX(input): boolean`.
 
 Algerian identifiers are written inconsistently (RC especially), mix Latin/Arabic, and several have **no publicly-specified digit format or checksum**. So the library:
 
-- enforces a format/checksum **only** when it's law-backed (e.g. NIS = 15, décret 97-396) or empirically confirmed (RIB mod-97, BoA 62-94);
+- enforces a format/checksum **only** when it's law-backed (e.g. NIS = 15, décret 97-396) or empirically confirmed (RIB mod-97, Bank of Algeria Instruction 06-2004);
 - otherwise validates structure and **parses leniently**, never inventing a checksum (the control keys of the NIN, NIF and NIS are not public).
 
 This keeps false negatives low on messy real-world data while never asserting correctness it can't back.
 
 ## Checksum algorithms
 
-- **mod-97 (RIB / CCP):** the 17 digits `agency·account·key`, read as an integer, must be ≡ 0 (mod 97). To generate the key: `97 − ((agency·account × 100) mod 97)` (`computeRibKey`). Per BoA Instruction 62-94.
-- **mod-97 (IBAN, ISO 13616):** move the first 4 chars to the end, map letters `A=10 … Z=35`, the integer mod 97 must equal 1.
+- **mod-97 (RIB / CCP):** the 17 digits `agency·account·key`, read as an integer, must be ≡ 0 (mod 97). The key is `97 − ((agency·account × 100) mod 97)` (`computeRibKey`), so it runs from 01 to 97: a 00 is refused although it divides as well. Per Bank of Algeria Instruction 06-2004, art. 3.
+- **mod-97 (IBAN, ISO 13616):** move the first 4 chars to the end, map letters `A=10 … Z=35`, the integer mod 97 must equal 1. Check digits run from 02 to 98, so 00, 01 and 99 are refused.
 
 `luhnValid` and `luhnCheckDigit` are exported helpers; no identifier here uses them. `mod97` folds the value digit-by-digit so arbitrarily long inputs never overflow `Number`.
 

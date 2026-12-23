@@ -36,11 +36,11 @@ Parsing is **lenient**: extracted parts are present even when `valid` is `false`
 |---|---|
 | `WILAYAS` | `Record<string,string>` — the 69 wilaya codes → names |
 | `lookupWilaya(code)` | `{ code, name }` or `undefined` |
-| `computeRibKey(agency, account)` | the 2-digit mod-97 RIB key |
+| `computeRibKey(agency, account)` | the 2-digit mod-97 RIB key; throws when the agency (up to 5 digits) or the account (up to 10) does not fit |
 | `mod97(numeric)` | overflow-safe mod 97 of a digit string |
 | `luhnValid(numeric)` / `luhnCheckDigit(numericWithoutCheck)` | Luhn check / generate |
 | `toAsciiDigits(s)` | Arabic-Indic / Persian digits → ASCII |
-| `IdentifierError` | thrown only for non-string input (invalid *values* are reported via `valid`, never thrown) |
+| `IdentifierError` | thrown for non-string input, and by `computeRibKey` for a part that does not fit; `parse*` reports invalid *values* via `valid` |
 
 ## Types
 

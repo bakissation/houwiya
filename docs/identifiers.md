@@ -29,7 +29,7 @@ Per-identifier format, what each part means, whether it's checksum-verifiable, a
 
 ## RIB — Relevé d'Identité Bancaire (person + business)
 - **20 digits:** bank `[3]` · agency `[5]` · account `[10]` · key `[2]`.
-- **Checksum:** mod-97 ✅ — `agency·account·key` ≡ 0 (mod 97). **Legal basis:** BoA Instruction 62-94 → 20-digit form via règlement 2005-06.
+- **Checksum:** mod-97 ✅: `agency·account·key` ≡ 0 (mod 97). **Legal basis:** Bank of Algeria Instruction 06-2004, art. 3: the 20 digits in this order, and a key by the "Modulo 97" method of its annex, which the copy on the bank's site leaves out. Art. 7 replaces Instruction 62-94.
 
 ## CCP / RIP — Algérie Poste (person + business)
 - A bare **CCP** (account + 2-digit key) is **postal-only**. Prefix bank `007` + agency `99999` → the 20-digit interbank **"BaridiMob RIB"** that bridges CCP ↔ banks. Strip `00799999` to recover the bare CCP.

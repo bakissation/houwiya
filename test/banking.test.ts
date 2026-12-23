@@ -4,6 +4,7 @@ import {
   parseCcp, isValidCcp,
   parseIban, isValidIban,
   mod97,
+  IdentifierError,
 } from '../src/index.js';
 
 const agency = '99999';
@@ -28,6 +29,21 @@ describe('RIB', () => {
 
   it('rejects wrong length', () => {
     expect(isValidRib('12345')).toBe(false);
+  });
+
+  it('takes 97 for a key and not 00, which divides as well', () => {
+    expect(computeRibKey('00042', '9000000061')).toBe('97');
+    expect(isValidRib('999 00042 9000000061 97')).toBe(true);
+    expect(parseRib('999 00042 9000000061 00').error).toBe('Invalid RIB key (mod-97)');
+  });
+
+  it('computes a key whatever the bank, and only from parts that fit', () => {
+    expect(isValidRib(`997${agency}${account}${ribKey}`)).toBe(true);
+    expect(computeRibKey('42', '1000200030')).toBe('78');
+    expect(computeRibKey('٠٠٠٤٢', '10002 00030')).toBe('78');
+    for (const [a, b] of [['1234567', '1'], ['1', '12345678901'], ['', '1'], ['1', ''], ['1', '12x']] as const) {
+      expect(() => computeRibKey(a, b)).toThrow(IdentifierError);
+    }
   });
 });
 
@@ -66,6 +82,15 @@ describe('IBAN', () => {
 
   it('rejects a tampered IBAN', () => {
     expect(isValidIban('DZ00' + bban)).toBe(false);
+  });
+
+  it('takes check digits from 02 to 98 only', () => {
+    // 00, 01 and 99 leave the same remainder as 97, 98 and 02.
+    for (const [right, wrong, bank] of [['97', '00', '947'], ['98', '01', '921'], ['02', '99', '992']] as const) {
+      const tail = `${bank}00042900000000183`;
+      expect(isValidIban(`DZ${right}${tail}`)).toBe(true);
+      expect(isValidIban(`DZ${wrong}${tail}`)).toBe(false);
+    }
   });
 
   it('tolerates spaces', () => {
