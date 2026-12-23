@@ -52,12 +52,12 @@ parseCcp('9000000001 21').account === parseCcp('007 99999 9000000001 61').accoun
 
 ## Checksums
 
-RIB, CCP and IBAN are checksum-verified; `valid` reflects the checksum. The others validate structure only: the NIN, NIF and NIS hold a key, but no public text says how to compute it.
+The NIN (when it starts with 10 or 11), the social security number, the RIB, the CCP and the IBAN are checked by their key; `valid` reflects it. The others validate structure only: the NIF and the NIS hold a key, but its rule is not known.
 
 ```typescript
 import { isValidNin, isValidRib, isValidIban } from '@bakissation/houwiya';
 
-isValidNin('119859999001230098'); // 18 digits
+isValidNin('119859999001230005'); // 18 digits and their key
 isValidRib('999 00042 1000200030 78');          // mod-97
 isValidIban('DZ95 9990 0042 1000 2000 3078');   // ISO mod-97
 ```
