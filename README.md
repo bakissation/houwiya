@@ -26,11 +26,11 @@ Requires **Node.js ≥ 18**.
 import { parseRc, parseNin, parseRib, isValidIban } from '@bakissation/houwiya';
 
 // Extract just the part you need
-parseRc('24B1282577').wilaya;       // { code: '16', name: 'Alger' } (when present)
-parseRc('24B1282577').entityType;   // 'morale'   (A/أ → physique, B/ب → morale)
+parseRc('24B9000001 00/16').wilaya; // { code: '16', name: 'Alger' } (when present)
+parseRc('24B9000001').entityType;   // 'morale'   (A/أ → physique, B/ب → morale)
 parseNin('119859999001230098').sex; // 'female'   (+ birthYearDigits, communeCode, actNumber…)
-parseRib('00100023456...').account; // decomposed; mod-97 verified
-isValidIban('DZ58 0002 1000 ...');  // ISO mod-97
+parseRib('999 00042 1000200030 78').account; // '1000200030'; mod-97 verified
+isValidIban('DZ95 9990 0042 1000 2000 3078'); // true; ISO mod-97
 ```
 
 Lenient by design: even when `valid` is `false`, any parts that could be extracted are still returned.

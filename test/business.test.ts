@@ -8,41 +8,41 @@ import {
 
 describe('NIF', () => {
   it('accepts 15-digit core and exposes it', () => {
-    const r = parseNif('000916040012375');
+    const r = parseNif('100020003000407');
     expect(r.valid).toBe(true);
-    expect(r.core).toBe('000916040012375');
+    expect(r.core).toBe('100020003000407');
     expect(r.extension).toBeUndefined();
   });
 
   it('accepts the 20-digit extended form and splits the suffix', () => {
-    const r = parseNif('00091604001237500000');
+    const r = parseNif('10002000300040700042');
     expect(r.valid).toBe(true);
-    expect(r.core).toBe('000916040012375');
-    expect(r.extension).toBe('00000');
+    expect(r.core).toBe('100020003000407');
+    expect(r.extension).toBe('00042');
   });
 
   it('rejects 14 digits', () => {
-    expect(isValidNif('00091604001237')).toBe(false);
+    expect(isValidNif('10002000300040')).toBe(false);
   });
 });
 
 describe('NIS', () => {
   it('validates 15 digits and extracts wilaya + commune', () => {
-    const r = parseNis('009916050123456'); // wilaya 16 at positions 5-6
+    const r = parseNis('000016101010101'); // wilaya 16 at positions 5-6
     expect(r.valid).toBe(true);
     expect(r.wilaya?.code).toBe('16');
     expect(r.wilaya?.name).toBe('Alger');
-    expect(r.communeCode).toBe('05');
+    expect(r.communeCode).toBe('10');
   });
 
   it('handles the 18-digit secondary form', () => {
-    const r = parseNis('009916050123456789');
+    const r = parseNis('000016101010101042');
     expect(r.valid).toBe(true);
-    expect(r.secondarySuffix).toBe('789');
+    expect(r.secondarySuffix).toBe('042');
   });
 
   it('rejects 14 digits', () => {
-    expect(isValidNis('00991605012345')).toBe(false);
+    expect(isValidNis('00001610101010')).toBe(false);
   });
 });
 
@@ -171,7 +171,7 @@ describe('RC', () => {
   });
 
   it('accepts Arabic letters (ب) and Arabic-Indic digits', () => {
-    const r = parseRc('٢٤ب١٢٣٤٥٦٧');
+    const r = parseRc('٢٤ب٩٠٠٠٠٠١');
     expect(r.valid).toBe(true);
     expect(r.entityType).toBe('morale');
     expect(r.year).toBe(2024);
@@ -184,13 +184,13 @@ describe('RC', () => {
 
 describe('CNAS employer number', () => {
   it('extracts the wilaya from the first two digits', () => {
-    const r = parseCnasEmployer('1612345678');
+    const r = parseCnasEmployer('1690000001');
     expect(r.valid).toBe(true);
     expect(r.wilaya?.name).toBe('Alger');
-    expect(r.sequence).toBe('12345678');
+    expect(r.sequence).toBe('90000001');
   });
 
   it('rejects wrong length', () => {
-    expect(parseCnasEmployer('161234567').valid).toBe(false);
+    expect(parseCnasEmployer('169000001').valid).toBe(false);
   });
 });

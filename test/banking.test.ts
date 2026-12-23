@@ -8,7 +8,7 @@ import {
 } from '../src/index.js';
 
 const agency = '99999';
-const account = '0012345678';
+const account = '9000000001';
 const ribKey = computeRibKey(agency, account);
 const rib = '007' + agency + account + ribKey; // 20-digit RIB / RIP
 
@@ -18,7 +18,7 @@ describe('RIB', () => {
     expect(r.valid).toBe(true);
     expect(r.bank).toBe('007');
     expect(r.agency).toBe('99999');
-    expect(r.account).toBe('0012345678');
+    expect(r.account).toBe('9000000001');
     expect(r.key).toBe(ribKey);
   });
 
@@ -52,7 +52,7 @@ describe('CCP', () => {
     const r = parseCcp(account + computeCcpKey(account));
     expect(r.valid).toBe(true);
     expect(r.bridged).toBe(false);
-    expect(r.account).toBe('0012345678');
+    expect(r.account).toBe('9000000001');
     expect(r.rib).toBe(rib);
     expect(isValidRib(r.rib!)).toBe(true);
   });
@@ -98,7 +98,7 @@ describe('CCP', () => {
     const r = parseCcp(rib);
     expect(r.valid).toBe(true);
     expect(r.bridged).toBe(true);
-    expect(r.account).toBe('0012345678');
+    expect(r.account).toBe('9000000001');
   });
 
   it('rejects a 20-digit number that is not 007 99999', () => {

@@ -15,11 +15,11 @@ Every identifier has a `parse*` function that returns a typed object, and a thin
 ```typescript
 import { parseRc } from '@bakissation/houwiya';
 
-const rc = parseRc('24B1282577');
+const rc = parseRc('24B9000001');
 rc.valid;       // true
 rc.entityType;  // 'morale'  (A/أ → physique, B/ب → morale)
 rc.year;        // 2024
-rc.sequence;    // '1282577'
+rc.sequence;    // '9000001'
 rc.wilaya;      // { code, name } when a wilaya code is present
 ```
 
@@ -44,8 +44,8 @@ RIB, CCP and IBAN are checksum-verified; `valid` reflects the checksum. The othe
 import { isValidNin, isValidRib, isValidIban } from '@bakissation/houwiya';
 
 isValidNin('119859999001230098'); // 18 digits
-isValidRib('00100023456...');     // mod-97
-isValidIban('DZ58 0002 ...');     // ISO mod-97
+isValidRib('999 00042 1000200030 78');          // mod-97
+isValidIban('DZ95 9990 0042 1000 2000 3078');   // ISO mod-97
 ```
 
 ## Banking: RIB, CCP, IBAN
@@ -71,7 +71,7 @@ ccp.rib;     // '00799999900000000161', the interbank "BaridiMob RIB"
 Latin and Arabic are both accepted: RC entity letters `أ`/`ب`, Arabic-Indic and Persian digits anywhere. The invisible direction marks that come with a number copied out of Arabic text are dropped.
 
 ```typescript
-parseRc('٢٤ب١٢٣٤٥٦٧').entityType; // 'morale'
+parseRc('٢٤ب٩٠٠٠٠٠١').entityType; // 'morale'
 ```
 
 ## Wilayas

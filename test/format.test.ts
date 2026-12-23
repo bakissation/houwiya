@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { formatRib, formatIban, computeRibKey } from '../src/index.js';
 
-const rib = '007' + '99999' + '0012345678' + computeRibKey('99999', '0012345678');
+const rib = '007' + '99999' + '9000000001' + computeRibKey('99999', '9000000001');
 
 describe('formatRib', () => {
   it('groups a RIB into bank/agency/account/key', () => {
-    expect(formatRib(rib)).toBe(`007 99999 0012345678 ${rib.slice(18)}`);
+    expect(formatRib(rib)).toBe(`007 99999 9000000001 ${rib.slice(18)}`);
   });
 
   it('returns the digits unchanged when not a 20-digit RIB', () => {
