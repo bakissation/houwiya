@@ -44,13 +44,14 @@ npm test
 - **Two scripts matter:** accept Latin **and** Arabic input (letters `أ/ب`, Arabic-Indic digits) — normalize before validating.
 - **Type safety:** strict TypeScript, explicit return types, no `any`.
 - **Tests:** cover valid, invalid-but-extractable, checksum tampering, and Arabic input. Use **synthetic** values — never commit real PII.
+- **Shared vectors:** `test/vectors/*.json` is a copy from [houwiya-rs](https://github.com/bakissation/houwiya-rs), the Rust twin, at the commit in `test/vectors/COMMIT`. A new rule gets its cases there, so that both answer the same.
 - **One identifier per file**; public API re-exported from `src/index.ts`.
 
 ## Commits & versioning
 
 Releases are **fully automated** by [semantic-release](https://semantic-release.gitbook.io/) from your commit messages — **do not bump `package.json` or edit `CHANGELOG.md` by hand.**
 
-- `fix:` → patch, `feat:` → minor, `feat!:` / `BREAKING CHANGE:` → major. `docs:`/`chore:`/`refactor:`/`test:` don't release.
+- `fix:` → patch, `feat:` → minor, a `BREAKING CHANGE:` footer → major. The `!` of `feat!:` alone releases nothing. `docs:`/`chore:`/`refactor:`/`test:` don't release.
 - On merge per channel: **`dev` → alpha**, **`staging` → beta**, **`main` → stable**. Notes go to [GitHub Releases](https://github.com/bakissation/houwiya/releases).
 
 ## PR checklist
@@ -58,6 +59,6 @@ Releases are **fully automated** by [semantic-release](https://semantic-release.
 - [ ] Targets `dev`
 - [ ] `lint`, `typecheck`, `build`, `test` pass
 - [ ] Conventional commit messages
-- [ ] Backward compatible (or a `feat!:` major is intended)
+- [ ] Backward compatible (or a major is intended, with a `BREAKING CHANGE:` footer)
 - [ ] No fabricated formats/checksums; lenient where the format is convention
 - [ ] No real PII in tests/fixtures

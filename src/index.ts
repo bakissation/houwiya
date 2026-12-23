@@ -12,6 +12,7 @@ export { parseRib, isValidRib, computeRibKey, type RibParsed } from './rib.js';
 export {
   parseCcp,
   isValidCcp,
+  computeCcpKey,
   CCP_BANK_CODE,
   CCP_BRIDGE_AGENCY,
   type CcpParsed,

@@ -9,7 +9,7 @@ Every `parse*` returns an object extending:
 ```typescript
 interface ParseResultBase {
   input: string;       // original, untouched
-  normalized: string;  // whitespace/separators removed, upper-cased where relevant
+  normalized: string;  // the form to store and compare; for an RC or a CCP compare the parts
   valid: boolean;      // structure + checksum (where one exists)
   error?: string;      // set when valid is false
 }
@@ -21,12 +21,12 @@ Parsing is **lenient**: extracted parts are present even when `valid` is `false`
 
 | Function | Returns (extra fields) |
 |---|---|
-| `parseNin(s)` / `isValidNin(s)` | `sex`, `birthYearDigits`, `communeCode`, `actSequence`, `reserve`, `checkDigit` — Luhn-validated |
+| `parseNin(s)` / `isValidNin(s)` | `sex`, `indications` (2), `birthYearDigits` (3), `communeCode` (4), `actNumber` (5), `registerSeries` (2), `key` (2): structure only |
 | `parseNif(s)` / `isValidNif(s)` | `core` (15), `extension` (suffix if 16–20) — structure only |
 | `parseNis(s)` / `isValidNis(s)` | `wilaya`, `communeCode`, `secondarySuffix` (18-digit form) — structure only |
 | `parseRc(s)` / `isValidRc(s)` | `entityType` (`'physique'`/`'morale'`), `year`, `sequence`, `wilaya` — lenient |
 | `parseRib(s)` / `isValidRib(s)` | `bank`, `agency`, `account`, `key` — mod-97 validated |
-| `parseCcp(s)` / `isValidCcp(s)` | `account`, `key`, `bridged`, `rib` — mod-97 validated |
+| `parseCcp(s)` / `isValidCcp(s)` | `account`, `ccpKey`, `ribKey`, `bridged`, `rib` (when valid): bare form validated by its CCP key, 20-digit form by mod-97 |
 | `parseIban(s)` / `isValidIban(s)` | `country`, `checkDigits`, `rib` — ISO mod-97 validated |
 | `parseCnasEmployer(s)` / `isValidCnasEmployer(s)` | `wilaya`, `sequence` — structure only |
 
@@ -36,11 +36,12 @@ Parsing is **lenient**: extracted parts are present even when `valid` is `false`
 |---|---|
 | `WILAYAS` | `Record<string,string>` — the 69 wilaya codes → names |
 | `lookupWilaya(code)` | `{ code, name }` or `undefined` |
-| `computeRibKey(agency, account)` | the 2-digit mod-97 RIB key |
+| `computeRibKey(agency, account)` | the 2-digit mod-97 RIB key; throws when the agency (up to 5 digits) or the account (up to 10) does not fit |
+| `computeCcpKey(account)` | the 2-digit key of a bare CCP; throws when the account (up to 10 digits) does not fit |
 | `mod97(numeric)` | overflow-safe mod 97 of a digit string |
 | `luhnValid(numeric)` / `luhnCheckDigit(numericWithoutCheck)` | Luhn check / generate |
 | `toAsciiDigits(s)` | Arabic-Indic / Persian digits → ASCII |
-| `IdentifierError` | thrown only for non-string input (invalid *values* are reported via `valid`, never thrown) |
+| `IdentifierError` | thrown for non-string input, and by `computeRibKey` and `computeCcpKey` for a part that does not fit; `parse*` reports invalid *values* via `valid` |
 
 ## Types
 

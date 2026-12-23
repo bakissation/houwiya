@@ -1,6 +1,6 @@
 import type { ParseResultBase } from './types.js';
 import { requireString } from './errors.js';
-import { toAsciiDigits } from './normalize.js';
+import { toCompactText } from './normalize.js';
 
 export interface NifParsed extends ParseResultBase {
   /** The 15-digit legal core. */
@@ -18,7 +18,7 @@ export interface NifParsed extends ParseResultBase {
  */
 export function parseNif(input: string): NifParsed {
   requireString(input, 'NIF');
-  const normalized = toAsciiDigits(input).replace(/\s/g, '');
+  const normalized = toCompactText(input);
   const base: NifParsed = { input, normalized, valid: false };
 
   if (!/^\d{15,20}$/.test(normalized)) {

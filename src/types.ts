@@ -18,7 +18,12 @@ export interface Wilaya {
 export interface ParseResultBase {
   /** The original input, untouched. */
   input: string;
-  /** Canonical form (whitespace/separators removed, upper-cased where relevant). */
+  /**
+   * ASCII digits and capitals, without separators: the form to store and compare.
+   * Not for an RC or a CCP, where one number has several forms: an RC keeps its
+   * order and its separators, a CCP is as long as it was given. Compare the
+   * parts of these two.
+   */
   normalized: string;
   /** Whether the value is valid (structure, and checksum where one exists). */
   valid: boolean;
