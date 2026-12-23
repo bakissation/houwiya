@@ -1,7 +1,7 @@
 {
   "name": "@bakissation/houwiya",
   "version": "0.0.0-semantically-released",
-  "description": "Validate, parse, and extract Algerian identifiers in TypeScript — NIN, NIF, NIS, RC, RIB/CCP/IBAN, CNAS — with checksums (Luhn, mod-97), wilaya extraction and entity-type detection. Zero dependencies.",
+  "description": "Validate, parse, and extract Algerian identifiers in TypeScript: NIN, social security number, NIF, NIS, RC, RIB/CCP/IBAN, CNAS. NIN, RIB, CCP and IBAN keys, wilaya extraction and entity-type detection. Zero dependencies.",
   "author": "Abdelbaki Berkati (@bakissation)",
   "license": "MIT",
   "type": "module",
