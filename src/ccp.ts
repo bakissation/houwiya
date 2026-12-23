@@ -12,10 +12,15 @@ const FORM_ERROR = 'CCP must be an account + 2-digit key, or the 20-digit 007 99
 export interface CcpParsed extends ParseResultBase {
   /** 10-digit account number. */
   account?: string;
-  /** The key that Algérie Poste writes after the bare account ("clé"), computed from the account. */
+  /** The CCP key ("clé"), computed from the account. */
   ccpKey?: string;
-  /** The mod-97 key that ends the 20-digit form, computed from the account. It is another number. */
+  /** The mod-97 RIB key, which ends the 20-digit form, computed from the account. It is another number. */
   ribKey?: string;
+  /**
+   * Which of the two keys the input gives, left out when it gives neither. An account
+   * whose two keys are equal has the key of the form it is given in.
+   */
+  givenKey?: 'ccp' | 'rib';
   /** True when the input was given as the 20-digit interbank RIB form (007 99999 …). */
   bridged?: boolean;
   /**
@@ -29,10 +34,11 @@ export interface CcpParsed extends ParseResultBase {
 /**
  * Parse an Algérie Poste CCP, given either way:
  *
- * - bare, the account and its CCP key (`9000000001 21`), checked by {@link computeCcpKey};
+ * - bare, the account and one of its two keys: the CCP key (`9000000001 21`), see
+ *   {@link computeCcpKey}, or the RIB key (`9000000001/61`), as deposit receipts print it;
  * - as the 20-digit interbank RIB, `007 99999 account key`, checked by the mod-97 RIB key.
  *
- * The two keys of one account differ. {@link CcpParsed.rib} turns the first form into the second.
+ * {@link CcpParsed.givenKey} says which key was given, {@link CcpParsed.rib} turns the first form into the second.
  */
 export function parseCcp(input: string): CcpParsed {
   requireString(input, 'CCP');
@@ -56,10 +62,10 @@ export function parseCcp(input: string): CcpParsed {
   const ribKey = computeRibKey(CCP_BRIDGE_AGENCY, account);
   const parsed: CcpParsed = { ...base, account, ccpKey, ribKey, bridged };
 
-  if (digits.slice(-2) !== (bridged ? ribKey : ccpKey)) {
-    return { ...parsed, error: 'Invalid CCP key' };
-  }
-  return { ...parsed, valid: true, rib: bridge + account + ribKey };
+  const given = digits.slice(-2);
+  const givenKey = !bridged && given === ccpKey ? 'ccp' : given === ribKey ? 'rib' : undefined;
+  if (!givenKey) return { ...parsed, error: 'Invalid CCP key' };
+  return { ...parsed, valid: true, givenKey, rib: bridge + account + ribKey };
 }
 
 /** True if `input` is a structurally- and checksum-valid CCP. */

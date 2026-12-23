@@ -1,6 +1,9 @@
 import type { ParseResultBase, Sex } from './types.js';
-import { requireString } from './errors.js';
+import { luhnCheckDigit } from './checksums.js';
+import { IdentifierError, requireString } from './errors.js';
 import { toCompactText } from './normalize.js';
+
+const LENGTH_ERROR = 'NIN must be 18 digits';
 
 export interface NinParsed extends ParseResultBase {
   /** Sex from the first two digits (10 → male, 11 → female). Any other pair leaves it out. */
@@ -18,7 +21,7 @@ export interface NinParsed extends ParseResultBase {
   actNumber?: string;
   /** Digits 15 and 16: which register of that year. */
   registerSeries?: string;
-  /** Digits 17 and 18: the control key. Its formula is not public, so it is not checked. */
+  /** Digits 17 and 18: the control key. See {@link computeNinKey}. */
   key?: string;
 }
 
@@ -29,9 +32,13 @@ export interface NinParsed extends ParseResultBase {
  * foreigners and of legal persons differently, and nothing in the number says
  * which layout it follows.
  *
+ * The key is checked when the number starts with 10 or 11, a man or a woman
+ * whose birth act has no particular mention. For any other start its rule is not
+ * known, and any key is accepted.
+ *
  * @example
- * parseNin('119859999001230098').sex       // 'female'
- * parseNin('119859999001230098').actNumber // '00123'
+ * parseNin('119859999001230005').sex       // 'female'
+ * parseNin('119859999001230005').actNumber // '00123'
  */
 export function parseNin(input: string): NinParsed {
   requireString(input, 'NIN');
@@ -39,14 +46,14 @@ export function parseNin(input: string): NinParsed {
   const base: NinParsed = { input, normalized, valid: false };
 
   if (!/^\d{18}$/.test(normalized)) {
-    return { ...base, error: 'NIN must be 18 digits' };
+    return { ...base, error: LENGTH_ERROR };
   }
 
   const indications = normalized.slice(0, 2);
-  return {
+  const sex = indications === '10' ? 'male' : indications === '11' ? 'female' : undefined;
+  const parsed: NinParsed = {
     ...base,
-    valid: true,
-    sex: indications === '10' ? 'male' : indications === '11' ? 'female' : undefined,
+    sex,
     indications,
     birthYearDigits: normalized.slice(2, 5),
     communeCode: normalized.slice(5, 9),
@@ -54,9 +61,28 @@ export function parseNin(input: string): NinParsed {
     registerSeries: normalized.slice(14, 16),
     key: normalized.slice(16),
   };
+  if (sex && parsed.key !== computeNinKey(normalized.slice(0, 16))) {
+    return { ...parsed, error: 'Invalid NIN key' };
+  }
+  return { ...parsed, valid: true };
 }
 
-/** True if `input` is a structurally-valid NIN (18 digits). */
+/** True if `input` is 18 digits, with the right key when it starts with 10 or 11. */
 export function isValidNin(input: string): boolean {
   return parseNin(input).valid;
+}
+
+/**
+ * Compute the 2-digit key of a NIN from its first 16 digits: a 0, then the digit
+ * that makes all 18 pass the Luhn check.
+ *
+ * No official text gives the rule. It was found on real numbers, all of them
+ * starting with 10 or 11, and holds for every one that was checked.
+ *
+ * @throws IdentifierError unless there are 16 digits.
+ */
+export function computeNinKey(first16: string): string {
+  const digits = toCompactText(requireString(first16, 'NIN part'));
+  if (!/^\d{16}$/.test(digits)) throw new IdentifierError(LENGTH_ERROR);
+  return `0${luhnCheckDigit(`${digits}0`)}`;
 }

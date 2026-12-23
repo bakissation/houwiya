@@ -57,7 +57,7 @@ describe('CCP', () => {
     expect(isValidRib(r.rib!)).toBe(true);
   });
 
-  it('checks each form with its own key and gives both', () => {
+  it('gives both keys in either form', () => {
     const bare = parseCcp('9000000001 21');
     expect(bare).toMatchObject({ valid: true, bridged: false, ccpKey: '21', ribKey: '61' });
     const bridged = parseCcp('007 99999 9000000001 61');
@@ -66,12 +66,19 @@ describe('CCP', () => {
     expect(bridged.rib).toBe(bare.rib);
   });
 
-  it('refuses the key of the other form, and then gives no RIB', () => {
-    for (const text of ['9000000001 61', '007 99999 9000000001 21']) {
+  it('takes either key behind a bare account and says which', () => {
+    expect(parseCcp('9000000001 21').givenKey).toBe('ccp');
+    expect(parseCcp('9000000001/61')).toMatchObject({ valid: true, givenKey: 'rib', bridged: false, rib });
+    expect(parseCcp('007 99999 9000000001 61').givenKey).toBe('rib');
+  });
+
+  it('refuses any other key, and the CCP key in the 20-digit form, and then gives no RIB', () => {
+    for (const text of ['9000000001 62', '007 99999 9000000001 21']) {
       const r = parseCcp(text);
       expect(r.error).toBe('Invalid CCP key');
       expect(r.account).toBe('9000000001');
       expect(r.rib).toBeUndefined();
+      expect(r.givenKey).toBeUndefined();
     }
   });
 

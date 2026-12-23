@@ -30,7 +30,7 @@ Each identifier exposes `parseX(input): XParsed` and `isValidX(input): boolean`.
 Algerian identifiers are written inconsistently (RC especially), mix Latin/Arabic, and several have **no publicly-specified digit format or checksum**. So the library:
 
 - enforces a format/checksum **only** when it's law-backed (e.g. NIS = 15, décret 97-396) or empirically confirmed (RIB mod-97, Bank of Algeria Instruction 06-2004);
-- otherwise validates structure and **parses leniently**, never inventing a checksum (the control keys of the NIN, NIF and NIS are not public).
+- otherwise validates structure and **parses leniently**, never inventing a checksum (the control keys of the NIF and NIS are not known). A key rule that no text gives is used only after it was checked on real numbers, and only for the numbers it was seen on.
 
 This keeps false negatives low on messy real-world data while never asserting correctness it can't back.
 
