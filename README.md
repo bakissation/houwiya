@@ -8,7 +8,7 @@
 
 - 🔎 **Parse, don't just validate** — every `parse*` returns a typed object you can read one field from.
 - ✅ **Real checksums**: RIB, CCP and IBAN. Structural validation for the rest, whose keys are not public.
-- 🧩 **Semantic extraction** — wilaya (NIF/NIS/RC/CNAS), entity type (RC `A/B`), sex + birth year (NIN), bank/agency/account (RIB).
+- 🧩 **Semantic extraction**: wilaya (NIS, RC, CNAS), entity type (RC `A/B`), sex + birth year (NIN), bank/agency/account (RIB).
 - 🇩🇿 **Algeria-aware** — 69 wilayas (2026 reform), Latin **and** Arabic input (`أ/ب`, Arabic-Indic digits), the CCP↔RIB "BaridiMob" bridge.
 - 🧱 **Strict TypeScript, ESM + CommonJS, zero dependencies.**
 

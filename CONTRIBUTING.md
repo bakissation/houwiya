@@ -50,7 +50,7 @@ npm test
 
 Releases are **fully automated** by [semantic-release](https://semantic-release.gitbook.io/) from your commit messages — **do not bump `package.json` or edit `CHANGELOG.md` by hand.**
 
-- `fix:` → patch, `feat:` → minor, `feat!:` / `BREAKING CHANGE:` → major. `docs:`/`chore:`/`refactor:`/`test:` don't release.
+- `fix:` → patch, `feat:` → minor, a `BREAKING CHANGE:` footer → major. The `!` of `feat!:` alone releases nothing. `docs:`/`chore:`/`refactor:`/`test:` don't release.
 - On merge per channel: **`dev` → alpha**, **`staging` → beta**, **`main` → stable**. Notes go to [GitHub Releases](https://github.com/bakissation/houwiya/releases).
 
 ## PR checklist
@@ -58,6 +58,6 @@ Releases are **fully automated** by [semantic-release](https://semantic-release.
 - [ ] Targets `dev`
 - [ ] `lint`, `typecheck`, `build`, `test` pass
 - [ ] Conventional commit messages
-- [ ] Backward compatible (or a `feat!:` major is intended)
+- [ ] Backward compatible (or a major is intended, with a `BREAKING CHANGE:` footer)
 - [ ] No fabricated formats/checksums; lenient where the format is convention
 - [ ] No real PII in tests/fixtures

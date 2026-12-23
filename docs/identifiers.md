@@ -45,4 +45,4 @@ Per-identifier format, what each part means, whether it's checksum-verifiable, a
 - **Checksum:** ISO 13616 mod-97 ✅. Algeria is **not** in the official SWIFT IBAN registry → best-effort support.
 
 ## Not (yet) covered
-AI (article d'imposition — no legal format), CASNOS / CACOBATPH / CNR / CNAC affiliation numbers and the individual SS number (no public digit structure), NAA activity code, passport / permis. These are documented in the reference report but lack a public structure to validate against.
+AI (article d'imposition, no legal format), CASNOS / CACOBATPH / CNR / CNAC affiliation numbers and the individual SS number (no public digit structure), NAA activity code, passport / permis. None of them has a public structure to validate against.
