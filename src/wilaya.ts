@@ -79,6 +79,7 @@ export const WILAYAS: Record<string, string> = {
 
 /** Resolve a 2-digit wilaya code to `{ code, name }`, or `undefined` if unknown. */
 export function lookupWilaya(code: string): Wilaya | undefined {
-  const name = WILAYAS[code];
+  // An own key only: WILAYAS['constructor'] is a function.
+  const name = Object.hasOwn(WILAYAS, code) ? WILAYAS[code] : undefined;
   return name ? { code, name } : undefined;
 }

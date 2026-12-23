@@ -15,5 +15,6 @@ describe('wilayas', () => {
   it('returns undefined for unknown codes', () => {
     expect(lookupWilaya('99')).toBeUndefined();
     expect(lookupWilaya('00')).toBeUndefined();
+    expect(lookupWilaya('constructor')).toBeUndefined();
   });
 });
