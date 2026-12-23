@@ -17,7 +17,7 @@ export function toPlainText(input: string): string {
   return toAsciiDigits(input).replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '');
 }
 
-/** Plain text without its spaces: the form in which most numbers are checked. */
+/** Plain text without its spaces and separators: the form in which most numbers are checked. */
 export function toCompactText(input: string): string {
-  return toPlainText(input).replace(/\s/g, '');
+  return toPlainText(input).replace(/[\s./-]/g, '');
 }

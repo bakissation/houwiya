@@ -45,7 +45,7 @@ import { isValidNin, isValidRib, isValidIban } from '@bakissation/houwiya';
 
 isValidNin('119859999001230098'); // 18 digits
 isValidRib('00100023456...');     // mod-97
-isValidIban('DZ58 0002 ...');     // ISO mod-97 (spaces tolerated)
+isValidIban('DZ58 0002 ...');     // ISO mod-97
 ```
 
 ## Banking: RIB, CCP, IBAN
