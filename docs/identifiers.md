@@ -32,8 +32,11 @@ Per-identifier format, what each part means, whether it's checksum-verifiable, a
 - **Checksum:** mod-97 ✅: `agency·account·key` ≡ 0 (mod 97). **Legal basis:** Bank of Algeria Instruction 06-2004, art. 3: the 20 digits in this order, and a key by the "Modulo 97" method of its annex, which the copy on the bank's site leaves out. Art. 7 replaces Instruction 62-94.
 
 ## CCP / RIP — Algérie Poste (person + business)
-- A bare **CCP** (account + 2-digit key) is **postal-only**. Prefix bank `007` + agency `99999` → the 20-digit interbank **"BaridiMob RIB"** that bridges CCP ↔ banks. Strip `00799999` to recover the bare CCP.
-- **Checksum:** mod-97 ✅ (same family as RIB).
+- A bare **CCP** (account + 2-digit key) is **postal-only**. Prefix bank `007` + agency `99999` → the 20-digit interbank **"BaridiMob RIB"** that bridges CCP ↔ banks. To recover the bare CCP, take the account out (digits 9 to 18) and put the CCP key behind it.
+- **Two keys.** The bare CCP ends with the CCP key ("clé"), the 20-digit form with the RIB key. Both come from the account and they differ: account 9000000001 has the CCP key 21 and the RIB key 61.
+- **CCP key:** the ten digits weighted 4, 5, 6 … 13 from the right, summed, modulo 100 ✅. No official text gives the rule. It is what open-source calculators use, and it gives the keys printed for three published accounts, two of them by Algérie Poste. Those accounts have six digits at most, so the weights 10 to 13 rest on the calculators alone.
+- An account of zeros is refused in both forms.
+- **RIB key:** mod-97 ✅, as for any RIB.
 
 ## IBAN (Algeria)
 - **24 chars:** `DZ` + 2 ISO check digits + the 20-digit RIB (BBAN).

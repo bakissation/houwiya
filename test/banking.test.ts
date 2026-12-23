@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   parseRib, isValidRib, computeRibKey,
-  parseCcp, isValidCcp,
+  parseCcp, isValidCcp, computeCcpKey,
   parseIban, isValidIban,
   mod97,
   IdentifierError,
@@ -49,11 +49,49 @@ describe('RIB', () => {
 
 describe('CCP', () => {
   it('validates the bare postal form and yields the interbank RIB', () => {
-    const r = parseCcp(account + ribKey);
+    const r = parseCcp(account + computeCcpKey(account));
     expect(r.valid).toBe(true);
     expect(r.bridged).toBe(false);
     expect(r.account).toBe('0012345678');
     expect(r.rib).toBe(rib);
+    expect(isValidRib(r.rib!)).toBe(true);
+  });
+
+  it('checks each form with its own key and gives both', () => {
+    const bare = parseCcp('9000000001 21');
+    expect(bare).toMatchObject({ valid: true, bridged: false, ccpKey: '21', ribKey: '61' });
+    const bridged = parseCcp('007 99999 9000000001 61');
+    expect(bridged).toMatchObject({ valid: true, bridged: true, ccpKey: '21', ribKey: '61' });
+    expect(bare.rib).toBe('00799999900000000161');
+    expect(bridged.rib).toBe(bare.rib);
+  });
+
+  it('refuses the key of the other form, and then gives no RIB', () => {
+    for (const text of ['9000000001 61', '007 99999 9000000001 21']) {
+      const r = parseCcp(text);
+      expect(r.error).toBe('Invalid CCP key');
+      expect(r.account).toBe('9000000001');
+      expect(r.rib).toBeUndefined();
+    }
+  });
+
+  it('weighs each digit of the account from the right', () => {
+    for (let i = 0; i < 10; i++) {
+      expect(computeCcpKey('1' + '0'.repeat(i))).toBe(String(i + 4).padStart(2, '0'));
+    }
+    expect(computeCcpKey('9999999999')).toBe('65');
+    for (const text of ['', '12345678901', '12x']) {
+      expect(() => computeCcpKey(text)).toThrow(IdentifierError);
+    }
+  });
+
+  it('refuses an account of zeros in either form, though its keys are right', () => {
+    for (const text of ['0000000000 00', '000', '007 99999 0000000000 97']) {
+      const r = parseCcp(text);
+      expect(r.error).toBe('CCP must be an account + 2-digit key, or the 20-digit 007 99999 form');
+      expect(r.account).toBeUndefined();
+    }
+    expect(computeCcpKey('0')).toBe('00');
   });
 
   it('validates the 20-digit BaridiMob form and flags it bridged', () => {

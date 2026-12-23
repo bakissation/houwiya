@@ -56,10 +56,14 @@ import { parseRib, parseCcp, parseIban, computeRibKey } from '@bakissation/houwi
 parseRib(rib).account;     // bank/agency/account/key, mod-97 verified
 parseIban(iban).rib;       // the 20-digit RIB embedded in the IBAN
 
-// CCP ↔ interbank bridge: a bare CCP is postal-only; prefix 007 99999 → interbank RIB
-const ccp = parseCcp('0012345678' + computeRibKey('99999', '0012345678'));
+computeRibKey('00042', '1000200030'); // '78'
+
+// A bare CCP is postal-only and has its own key; the interbank RIB has another one
+const ccp = parseCcp('9000000001 21');
 ccp.bridged; // false (bare form)
-ccp.rib;     // '00799999…' — the interbank "BaridiMob RIB"
+ccp.ccpKey;  // '21'
+ccp.ribKey;  // '61'
+ccp.rib;     // '00799999900000000161', the interbank "BaridiMob RIB"
 ```
 
 ## Arabic input

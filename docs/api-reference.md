@@ -26,7 +26,7 @@ Parsing is **lenient**: extracted parts are present even when `valid` is `false`
 | `parseNis(s)` / `isValidNis(s)` | `wilaya`, `communeCode`, `secondarySuffix` (18-digit form) — structure only |
 | `parseRc(s)` / `isValidRc(s)` | `entityType` (`'physique'`/`'morale'`), `year`, `sequence`, `wilaya` — lenient |
 | `parseRib(s)` / `isValidRib(s)` | `bank`, `agency`, `account`, `key` — mod-97 validated |
-| `parseCcp(s)` / `isValidCcp(s)` | `account`, `key`, `bridged`, `rib` — mod-97 validated |
+| `parseCcp(s)` / `isValidCcp(s)` | `account`, `ccpKey`, `ribKey`, `bridged`, `rib` (when valid): bare form validated by its CCP key, 20-digit form by mod-97 |
 | `parseIban(s)` / `isValidIban(s)` | `country`, `checkDigits`, `rib` — ISO mod-97 validated |
 | `parseCnasEmployer(s)` / `isValidCnasEmployer(s)` | `wilaya`, `sequence` — structure only |
 
@@ -37,10 +37,11 @@ Parsing is **lenient**: extracted parts are present even when `valid` is `false`
 | `WILAYAS` | `Record<string,string>` — the 69 wilaya codes → names |
 | `lookupWilaya(code)` | `{ code, name }` or `undefined` |
 | `computeRibKey(agency, account)` | the 2-digit mod-97 RIB key; throws when the agency (up to 5 digits) or the account (up to 10) does not fit |
+| `computeCcpKey(account)` | the 2-digit key of a bare CCP; throws when the account (up to 10 digits) does not fit |
 | `mod97(numeric)` | overflow-safe mod 97 of a digit string |
 | `luhnValid(numeric)` / `luhnCheckDigit(numericWithoutCheck)` | Luhn check / generate |
 | `toAsciiDigits(s)` | Arabic-Indic / Persian digits → ASCII |
-| `IdentifierError` | thrown for non-string input, and by `computeRibKey` for a part that does not fit; `parse*` reports invalid *values* via `valid` |
+| `IdentifierError` | thrown for non-string input, and by `computeRibKey` and `computeCcpKey` for a part that does not fit; `parse*` reports invalid *values* via `valid` |
 
 ## Types
 

@@ -44,11 +44,11 @@ Lenient by design: even when `valid` is `false`, any parts that could be extract
 | **NIS** (statistical) | `parseNis` | none | wilaya, commune, secondary suffix |
 | **RC** (trade register) | `parseRc` | none | entity type (A/B/أ/ب), year, sequence, wilaya |
 | **RIB** (bank) | `parseRib` | mod-97 | bank, agency, account, key |
-| **CCP / RIP** (postal) | `parseCcp` | mod-97 | account, key, bridged RIB |
+| **CCP / RIP** (postal) | `parseCcp` | CCP key, or mod-97 for the 20-digit form | account, both keys, interbank RIB |
 | **IBAN** (DZ) | `parseIban` | ISO mod-97 | country, check, underlying RIB |
 | **CNAS** (employer) | `parseCnasEmployer` | none | wilaya, sequence |
 
-Plus `WILAYAS` / `lookupWilaya` (the 69 provinces) and the `mod97` / `luhnValid` / `luhnCheckDigit` / `computeRibKey` helpers.
+Plus `WILAYAS` / `lookupWilaya` (the 69 provinces) and the `computeRibKey` / `computeCcpKey` / `mod97` / `luhnValid` / `luhnCheckDigit` helpers.
 
 ## Documentation
 
