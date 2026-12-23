@@ -1,6 +1,6 @@
 import type { ParseResultBase } from './types.js';
 import { requireString } from './errors.js';
-import { toAsciiDigits } from './normalize.js';
+import { toCompactText } from './normalize.js';
 
 /** ISO 13616 mod-97: move first 4 chars to the end, map letters A=10…Z=35, take mod 97. Valid IBAN ⇒ 1. */
 function ibanMod97(iban: string): number {
@@ -30,7 +30,7 @@ export interface IbanParsed extends ParseResultBase {
  */
 export function parseIban(input: string): IbanParsed {
   requireString(input, 'IBAN');
-  const normalized = toAsciiDigits(input).replace(/\s/g, '').toUpperCase();
+  const normalized = toCompactText(input).toUpperCase();
   const base: IbanParsed = { input, normalized, valid: false };
 
   if (!/^DZ\d{22}$/.test(normalized)) {

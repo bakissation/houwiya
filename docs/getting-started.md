@@ -64,7 +64,7 @@ ccp.rib;     // '00799999…' — the interbank "BaridiMob RIB"
 
 ## Arabic input
 
-Latin and Arabic are both accepted — RC entity letters `أ`/`ب`, and Arabic-Indic digits anywhere:
+Latin and Arabic are both accepted: RC entity letters `أ`/`ب`, Arabic-Indic and Persian digits anywhere. The invisible direction marks that come with a number copied out of Arabic text are dropped.
 
 ```typescript
 parseRc('٢٤ب١٢٣٤٥٦٧').entityType; // 'morale'

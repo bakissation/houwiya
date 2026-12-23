@@ -1,6 +1,6 @@
 import type { ParseResultBase, EntityType, Wilaya } from './types.js';
 import { requireString } from './errors.js';
-import { toAsciiDigits } from './normalize.js';
+import { toPlainText } from './normalize.js';
 import { lookupWilaya } from './wilaya.js';
 
 export interface RcParsed extends ParseResultBase {
@@ -31,7 +31,7 @@ function toLatinLetters(s: string): string {
  */
 export function parseRc(input: string): RcParsed {
   requireString(input, 'RC');
-  const normalized = toLatinLetters(toAsciiDigits(input)).toUpperCase().replace(/\s+/g, ' ').trim();
+  const normalized = toLatinLetters(toPlainText(input)).toUpperCase().replace(/\s+/g, ' ').trim();
   const compact = normalized.replace(/[\s./-]/g, '');
   const base: RcParsed = { input, normalized, valid: false };
 

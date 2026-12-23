@@ -1,6 +1,6 @@
 import type { ParseResultBase, Wilaya } from './types.js';
 import { requireString } from './errors.js';
-import { toAsciiDigits } from './normalize.js';
+import { toCompactText } from './normalize.js';
 import { lookupWilaya } from './wilaya.js';
 
 export interface NisParsed extends ParseResultBase {
@@ -23,7 +23,7 @@ export interface NisParsed extends ParseResultBase {
  */
 export function parseNis(input: string): NisParsed {
   requireString(input, 'NIS');
-  const normalized = toAsciiDigits(input).replace(/\s/g, '');
+  const normalized = toCompactText(input);
   const base: NisParsed = { input, normalized, valid: false };
 
   if (!/^\d{15}(\d{3})?$/.test(normalized)) {

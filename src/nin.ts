@@ -1,6 +1,6 @@
 import type { ParseResultBase, Sex } from './types.js';
 import { requireString } from './errors.js';
-import { toAsciiDigits } from './normalize.js';
+import { toCompactText } from './normalize.js';
 import { luhnValid } from './checksums.js';
 
 export interface NinParsed extends ParseResultBase {
@@ -27,7 +27,7 @@ export interface NinParsed extends ParseResultBase {
  */
 export function parseNin(input: string): NinParsed {
   requireString(input, 'NIN');
-  const normalized = toAsciiDigits(input).replace(/\s/g, '');
+  const normalized = toCompactText(input);
   const base: NinParsed = { input, normalized, valid: false };
 
   if (!/^\d{18}$/.test(normalized)) {

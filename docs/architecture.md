@@ -19,7 +19,7 @@ Zero runtime dependencies. Built to ESM + CommonJS with type declarations via ts
 
 Each identifier exposes `parseX(input): XParsed` and `isValidX(input): boolean`. Every parser:
 
-1. Coerces input via `toAsciiDigits` (so Arabic-Indic numerals work), then normalizes (strip separators, upper-case, RC also maps `أ/ب` → `A/B`).
+1. Coerces input via `toAsciiDigits` (so Arabic-Indic numerals work) and drops direction marks, then normalizes (strip separators, upper-case, RC also maps `أ/ب` → `A/B`).
 2. Checks structure (length / shape). On failure returns `{ valid: false, error }` — **but still fills any parts it can** (lenient).
 3. Where a checksum exists (NIN Luhn; RIB/CCP/IBAN mod-97), verifies it and reflects the result in `valid`.
 
