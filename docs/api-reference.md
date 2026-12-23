@@ -21,7 +21,7 @@ Parsing is **lenient**: extracted parts are present even when `valid` is `false`
 
 | Function | Returns (extra fields) |
 |---|---|
-| `parseNin(s)` / `isValidNin(s)` | `sex`, `birthYearDigits`, `communeCode`, `actSequence`, `reserve`, `checkDigit` — Luhn-validated |
+| `parseNin(s)` / `isValidNin(s)` | `sex`, `indications` (2), `birthYearDigits` (3), `communeCode` (4), `actNumber` (5), `registerSeries` (2), `key` (2): structure only |
 | `parseNif(s)` / `isValidNif(s)` | `core` (15), `extension` (suffix if 16–20) — structure only |
 | `parseNis(s)` / `isValidNis(s)` | `wilaya`, `communeCode`, `secondarySuffix` (18-digit form) — structure only |
 | `parseRc(s)` / `isValidRc(s)` | `entityType` (`'physique'`/`'morale'`), `year`, `sequence`, `wilaya` — lenient |

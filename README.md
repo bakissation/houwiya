@@ -7,7 +7,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 - 🔎 **Parse, don't just validate** — every `parse*` returns a typed object you can read one field from.
-- ✅ **Real checksums** — NIN (Luhn), RIB / CCP / IBAN (mod-97). Structural validation for the rest.
+- ✅ **Real checksums**: RIB, CCP and IBAN. Structural validation for the rest, whose keys are not public.
 - 🧩 **Semantic extraction** — wilaya (NIF/NIS/RC/CNAS), entity type (RC `A/B`), sex + birth year (NIN), bank/agency/account (RIB).
 - 🇩🇿 **Algeria-aware** — 69 wilayas (2026 reform), Latin **and** Arabic input (`أ/ب`, Arabic-Indic digits), the CCP↔RIB "BaridiMob" bridge.
 - 🧱 **Strict TypeScript, ESM + CommonJS, zero dependencies.**
@@ -28,7 +28,7 @@ import { parseRc, parseNin, parseRib, isValidIban } from '@bakissation/houwiya';
 // Extract just the part you need
 parseRc('24B1282577').wilaya;       // { code: '16', name: 'Alger' } (when present)
 parseRc('24B1282577').entityType;   // 'morale'   (A/أ → physique, B/ب → morale)
-parseNin('119881234056700007').sex; // 'female'   (+ birthYearDigits, communeCode…) — Luhn-checked
+parseNin('119859999001230098').sex; // 'female'   (+ birthYearDigits, communeCode, actNumber…)
 parseRib('00100023456...').account; // decomposed; mod-97 verified
 isValidIban('DZ58 0002 1000 ...');  // ISO mod-97
 ```
@@ -39,14 +39,14 @@ Lenient by design: even when `valid` is `false`, any parts that could be extract
 
 | Identifier | Function | Checksum | Extracts |
 |---|---|---|---|
-| **NIN** (national ID) | `parseNin` | Luhn | sex, birth year, commune, act sequence |
-| **NIF** (tax) | `parseNif` | — | 15-digit core, establishment suffix |
-| **NIS** (statistical) | `parseNis` | — | wilaya, commune, secondary suffix |
-| **RC** (trade register) | `parseRc` | — | entity type (A/B/أ/ب), year, sequence, wilaya |
+| **NIN** (national ID) | `parseNin` | none | sex, birth year, commune, act number, register series, key |
+| **NIF** (tax) | `parseNif` | none | 15-digit core, establishment suffix |
+| **NIS** (statistical) | `parseNis` | none | wilaya, commune, secondary suffix |
+| **RC** (trade register) | `parseRc` | none | entity type (A/B/أ/ب), year, sequence, wilaya |
 | **RIB** (bank) | `parseRib` | mod-97 | bank, agency, account, key |
 | **CCP / RIP** (postal) | `parseCcp` | mod-97 | account, key, bridged RIB |
 | **IBAN** (DZ) | `parseIban` | ISO mod-97 | country, check, underlying RIB |
-| **CNAS** (employer) | `parseCnasEmployer` | — | wilaya, sequence |
+| **CNAS** (employer) | `parseCnasEmployer` | none | wilaya, sequence |
 
 Plus `WILAYAS` / `lookupWilaya` (the 69 provinces) and the `mod97` / `luhnValid` / `luhnCheckDigit` / `computeRibKey` helpers.
 

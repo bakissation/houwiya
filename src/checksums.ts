@@ -10,7 +10,7 @@ export function mod97(numeric: string): number {
   return remainder;
 }
 
-/** Luhn validity of a numeric string (the last digit is the check digit). Used by the NIN. */
+/** Luhn validity of a numeric string (the last digit is the check digit). No identifier here uses it. */
 export function luhnValid(numeric: string): boolean {
   if (!/^\d+$/.test(numeric)) return false;
   let sum = 0;

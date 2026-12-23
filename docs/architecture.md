@@ -21,7 +21,7 @@ Each identifier exposes `parseX(input): XParsed` and `isValidX(input): boolean`.
 
 1. Coerces input via `toAsciiDigits` (so Arabic-Indic numerals work) and drops direction marks, then normalizes (strip separators, upper-case, RC also maps `أ/ب` → `A/B`).
 2. Checks structure (length / shape). On failure returns `{ valid: false, error }` — **but still fills any parts it can** (lenient).
-3. Where a checksum exists (NIN Luhn; RIB/CCP/IBAN mod-97), verifies it and reflects the result in `valid`.
+3. Where a checksum exists (RIB, CCP, IBAN), verifies it and reflects the result in `valid`.
 
 `isValidX` is just `parseX(input).valid`. Invalid *values* never throw; only non-string input throws `IdentifierError`.
 
@@ -30,17 +30,16 @@ Each identifier exposes `parseX(input): XParsed` and `isValidX(input): boolean`.
 Algerian identifiers are written inconsistently (RC especially), mix Latin/Arabic, and several have **no publicly-specified digit format or checksum**. So the library:
 
 - enforces a format/checksum **only** when it's law-backed (e.g. NIS = 15, décret 97-396) or empirically confirmed (RIB mod-97, BoA 62-94);
-- otherwise validates structure and **parses leniently**, never inventing a checksum (NIF/NIS control keys are not public).
+- otherwise validates structure and **parses leniently**, never inventing a checksum (the control keys of the NIN, NIF and NIS are not public).
 
 This keeps false negatives low on messy real-world data while never asserting correctness it can't back.
 
 ## Checksum algorithms
 
-- **Luhn (NIN):** standard; the last digit is the check. `luhnValid` / `luhnCheckDigit` in `checksums.ts`.
 - **mod-97 (RIB / CCP):** the 17 digits `agency·account·key`, read as an integer, must be ≡ 0 (mod 97). To generate the key: `97 − ((agency·account × 100) mod 97)` (`computeRibKey`). Per BoA Instruction 62-94.
 - **mod-97 (IBAN, ISO 13616):** move the first 4 chars to the end, map letters `A=10 … Z=35`, the integer mod 97 must equal 1.
 
-`mod97` folds the value digit-by-digit so arbitrarily long inputs never overflow `Number`.
+`luhnValid` and `luhnCheckDigit` are exported helpers; no identifier here uses them. `mod97` folds the value digit-by-digit so arbitrarily long inputs never overflow `Number`.
 
 ## Reference data
 

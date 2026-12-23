@@ -30,20 +30,20 @@ You only read the field you care about — "give me just the wilaya of this RC" 
 Parsing fills in whatever it can even when the value is invalid, so you can still inspect parts:
 
 ```typescript
-const r = parseNin('11988123405670000X'); // bad checksum
-r.valid; // false
-r.sex;   // 'female'  — still extracted
-r.error; // 'Invalid NIN checksum (Luhn)'
+const r = parseRib('999 00042 1000200030 00'); // wrong key
+r.valid;  // false
+r.agency; // '00042', still extracted
+r.error;  // 'Invalid RIB key (mod-97)'
 ```
 
 ## Checksums
 
-NIN, RIB, CCP, and IBAN are checksum-verified (Luhn / mod-97); `valid` reflects the checksum. The others validate structure only.
+RIB, CCP and IBAN are checksum-verified; `valid` reflects the checksum. The others validate structure only: the NIN, NIF and NIS hold a key, but no public text says how to compute it.
 
 ```typescript
 import { isValidNin, isValidRib, isValidIban } from '@bakissation/houwiya';
 
-isValidNin('119881234056700007'); // Luhn
+isValidNin('119859999001230098'); // 18 digits
 isValidRib('00100023456...');     // mod-97
 isValidIban('DZ58 0002 ...');     // ISO mod-97 (spaces tolerated)
 ```

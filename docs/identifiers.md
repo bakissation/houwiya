@@ -5,8 +5,9 @@ Per-identifier format, what each part means, whether it's checksum-verifiable, a
 > Where the law fixes a format, the library enforces it. Where it's convention (RC), the library parses leniently and never invents a checksum. NIF/NIS control-key algorithms are not public.
 
 ## NIN — Numéro d'Identification National (person)
-- **18 digits.** `[2]` sex (10 = M, 11 = F) · `[3]` birth-year suffix · `[4]` birth-commune · `[4]` birth-act sequence · `[4]` reserve · `[1]` **Luhn** check.
-- **Checksum:** Luhn ✅. **Legal basis:** décret 10-210 (2010) + 2023 décret.
+- **18 digits.** `[2]` indications: sex (10 = M, 11 = F, as observed), mention of the birth act, born in Algeria or abroad · `[3]` last three digits of the birth year · `[4]` commune or country of registration · `[5]` number of the birth act · `[2]` series of the register · `[2]` control key.
+- This is the layout for people born in Algeria and for Algerians born abroad. Other foreigners (`3 + 13 + 2`) and legal persons (`1 + 2 + 13 + 2`) have their own, and the number does not say which one it follows.
+- **Checksum:** the law names a key and gives no formula → structure only. Luhn does not hold for every NIN. **Legal basis:** décret exécutif 23-316 of 6 September 2023, art. 6 (JO 60/2023), which repealed décret 10-210.
 
 ## NIF — Numéro d'Identification Fiscale (person + business)
 - **15 digits** legal core; **15–20** in the printed/extended form (core + establishment suffix). Leading zeros significant.
