@@ -20,7 +20,9 @@ Per-identifier format, what each part means, whether it's checksum-verifiable, a
 - **Checksum:** none public → structure only.
 
 ## RC — Registre de Commerce (business / merchant)
-- **Format is CNRC convention, not codified.** Modern (Sidjilcom): `YY` + `A|B` + ~7-digit chrono (e.g. `24B1234567`); a wilaya code may be appended (`… 00/16`). Legacy: `wilaya/antenne-chrono TYPE year`.
+- **Format is CNRC convention, not codified.** Modern (Sidjilcom): `YY` or `YYYY` + `A|B` + ~7-digit chrono (e.g. `24B9000001`); the wilaya may be appended with its branch (`… 00/16`). Legacy: `wilaya/antenne-chrono TYPE year` (`16/00-9000001 B 21`). The letter may also come first or last, with the year beside it (`B24/9000001`).
+- **Wilaya:** first in front of the number (`16/00-…`), last behind it (`… 00/16`). Its code may stand alone behind a slash or a hyphen (`24B9000001-16`), or behind a dot when the number is written in one piece (`24.B.9000001.16`). After a space alone two digits are read as part of the number, and beside the letter as the year.
+- **Year:** `90` to `99` are 19YY, the rest 20YY; the register dates from 1990. Four digits at the end are the year only when the text gives the wilaya elsewhere (`16/00-9000001B2016`): `9000001B2016` may be of 2016, or of 2020 in the wilaya 16, and gets no year.
 - **`A`/`أ` = personne physique, `B`/`ب` = personne morale.** Written inconsistently → parsed leniently.
 - **Checksum:** none. **Legal frame:** décret 15-111 (2015, superseded 97-41) + Code de commerce + décret 92-68 (CNRC).
 
@@ -34,8 +36,8 @@ Per-identifier format, what each part means, whether it's checksum-verifiable, a
 ## CCP / RIP — Algérie Poste (person + business)
 - A bare **CCP** (account + 2-digit key) is **postal-only**. Prefix bank `007` + agency `99999` → the 20-digit interbank **"BaridiMob RIB"** that bridges CCP ↔ banks. To recover the bare CCP, take the account out (digits 9 to 18) and put the CCP key behind it.
 - **Two keys.** The bare CCP ends with the CCP key ("clé"), the 20-digit form with the RIB key. Both come from the account and they differ: account 9000000001 has the CCP key 21 and the RIB key 61.
-- **CCP key:** the ten digits weighted 4, 5, 6 … 13 from the right, summed, modulo 100 ✅. No official text gives the rule. It is what open-source calculators use, and it gives the keys printed for three published accounts, two of them by Algérie Poste. Those accounts have six digits at most, so the weights 10 to 13 rest on the calculators alone.
 - An account of zeros is refused in both forms.
+- **CCP key:** the ten digits weighted 4, 5, 6 … 13 from the right, summed, modulo 100 ✅. No official text gives the rule. It is what open-source calculators use, and it gives the keys printed for three published accounts, two of them by Algérie Poste. Those accounts have six digits at most, so the weights 10 to 13 rest on the calculators alone.
 - **RIB key:** mod-97 ✅, as for any RIB.
 
 ## IBAN (Algeria)
