@@ -18,6 +18,10 @@ describe('formatIban', () => {
     expect(formatIban('DZ5800021000000000000012')).toBe('DZ58 0002 1000 0000 0000 0012');
   });
 
+  it('does not cut a character in two', () => {
+    expect(formatIban('DZ5\u{1f600}0002')).toBe('DZ5\u{1f600} 0002');
+  });
+
   it('normalizes existing spacing', () => {
     expect(formatIban('dz58 00021000')).toBe('DZ58 0002 1000');
   });

@@ -16,5 +16,5 @@ export function formatRib(input: string): string {
  */
 export function formatIban(input: string): string {
   const normalized = toCompactText(input).toUpperCase();
-  return normalized.replace(/(.{4})/g, '$1 ').trim();
+  return normalized.replace(/(.{4})/gu, '$1 ').trim();
 }
